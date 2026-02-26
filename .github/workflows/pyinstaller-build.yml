@@ -3,9 +3,9 @@ name: Build .exe on Push (when source changes)
 on:
   push:
     paths:
-      - 'borBeHR Cloner.py'   # Срабатывает только при изменении этого файла
+      - 'borBeHR Cloner.py'   # Сборка только при изменении этого файла
     branches:
-      - main                  # или любая другая ветка, которую вы используете
+      - main                  # Ветка, в которой отслеживаем изменения
 
 jobs:
   build:
@@ -18,7 +18,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.11'   # Можно изменить на вашу версию
 
       - name: Install dependencies
         run: |
@@ -27,7 +27,7 @@ jobs:
 
       - name: Build .exe with PyInstaller
         run: |
-          pyinstaller --onefile --icon=ico.ico --name "borBeHR Cloner" "borBeHR Cloner.py"
+          pyinstaller --onefile --icon=ico.ico --version-file=version_info.txt --name "borBeHR Cloner" "borBeHR Cloner.py"
         shell: cmd
 
       - name: Upload .exe as artifact
