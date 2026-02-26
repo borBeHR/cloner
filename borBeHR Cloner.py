@@ -35,6 +35,18 @@ if sys.version_info >= (3, 13):
     sys.modules['cgi'] = cgi
 
 # ------------------------------------------------------------
+# Функция для изменения заголовка консоли (только Windows)
+# ------------------------------------------------------------
+def set_console_title(title: str):
+    """Устанавливает заголовок окна консоли в Windows"""
+    if platform.system() == "Windows":
+        try:
+            import ctypes
+            ctypes.windll.kernel32.SetConsoleTitleW(title)
+        except Exception:
+            pass  # игнорируем ошибки
+
+# ------------------------------------------------------------
 # Импорты Discord
 # ------------------------------------------------------------
 import discord
@@ -370,7 +382,11 @@ async def cloner_task(token, source_id, target_id):
 # Основная точка входа
 # ------------------------------------------------------------
 def main():
+    # Очистка экрана
     os.system("clear" if platform.system() != "Windows" else "cls")
+    
+    # Установка заголовка окна
+    set_console_title("borBeHR Cloner")
     
     print(Fore.MAGENTA + r"""
 
