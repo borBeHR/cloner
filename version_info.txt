@@ -27,3 +27,4 @@ VSVersionInfo(
     VarFileInfo([VarStruct(u'Translation', [0, 1200])])
   ]
 )
+
